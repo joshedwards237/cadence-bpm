@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence — Running BPM Tools</title>
+  <meta name="description" content="A small personal tool for building tempo-matched running playlists using song BPM data." />
+  <style>
+    :root {
+      --bg: #0e1116;
+      --card: #161b22;
+      --text: #e6edf3;
+      --muted: #9aa7b4;
+      --accent: #1db954;
+      --border: #232a33;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #18351f 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .card {
+      max-width: 640px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 1.9rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .tag { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    p { color: var(--muted); margin: 14px 0; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 8px; }
+    .pill {
+      background: #0d1117; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.9rem; font-variant-numeric: tabular-nums;
+    }
+    .credit {
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 0.95rem; color: var(--muted);
+    }
+    .credit a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .credit a:hover { text-decoration: underline; }
+    footer { margin-top: 14px; font-size: 0.8rem; color: #5a6671; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">Personal Project</span>
+    <h1>Cadence</h1>
+    <p>A small personal tool for building tempo-matched running playlists. It looks up the BPM of songs in my music library and groups them by cadence — so a 170 SPM run gets songs that actually sit at 170 (or a clean half-time 85).</p>
+
+    <div class="row">
+      <span class="pill">165–170 BPM</span>
+      <span class="pill">170–175 BPM</span>
+      <span class="pill">Half-time matching</span>
+    </div>
+
+    <p>Tempo data is what makes this work — accurate, per-song BPM is surprisingly hard to get, and a good database beats audio guesswork every time.</p>
+
+    <div class="credit">
+      🎵 BPM data provided by
+      <a href="https://getsongbpm.com" target="_blank" rel="noopener">GetSongBPM.com</a>
+      — the largest beats-per-minute database on the web.
+    </div>
+
+    <footer>Built for personal use · Powered by the <a href="https://getsongbpm.com/api" style="color:#5a6671;">GetSongBPM API</a></footer>
+  </main>
+</body>
+</html>
